@@ -1,0 +1,7 @@
+all:
+  hosts:
+    debian:
+      ansible_host: 
+      ansible_user: 
+      ansible_port: 22
+      ansible_become: true
