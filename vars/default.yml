@@ -38,7 +38,4 @@ mysql_users:
     password: "{{ drupal_db_password }}"
     priv: "{{ drupal_db_name }}.*:ALL"
     plugin: caching_sha2_password
-mysql_root_password: "root"
-mysql_mysqld_custom_config: |
-  [mysqld]
-  mysql_native_password=ON
+mysql_root_password: " "
