@@ -1,7 +1,7 @@
 all:
   hosts:
-    debian:
+    ubuntu:
       ansible_host: 
-      ansible_user: 
+      ansible_user: shevelev
       ansible_port: 22
       ansible_become: true

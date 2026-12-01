@@ -1,68 +1,788 @@
+
 PLAY [all] **********************************************************************************************************************************************************************************
 
 TASK [Gathering Facts] **********************************************************************************************************************************************************************
-[WARNING]: Platform linux on host debian is using the discovered Python interpreter at /usr/bin/python3, but future installation of another Python interpreter could change the meaning of
-that path. See https://docs.ansible.com/ansible-core/2.17/reference_appendices/interpreter_discovery.html for more information.
-ok: [debian]
+[WARNING]: Host 'ubuntu' is using the discovered Python interpreter at '/usr/bin/python3.14', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+ok: [ubuntu]
 
-TASK [Install prerequisites] ****************************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Include OS-specific variables.] **********************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Install LAMP Packages] ****************************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Include variables for Amazon Linux.] *****************************************************************************************************************************
+skipping: [ubuntu]
 
-TASK [Install PHP Extensions] ***************************************************************************************************************************************************************
-ok: [debian] => (item=php-curl)
-ok: [debian] => (item=php-gd)
-ok: [debian] => (item=php-mbstring)
-ok: [debian] => (item=php-xml)
-ok: [debian] => (item=php-xmlrpc)
-ok: [debian] => (item=php-soap)
-ok: [debian] => (item=php-intl)
-ok: [debian] => (item=php-zip)
+TASK [geerlingguy.apache : Define apache_packages.] *****************************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Create document root] *****************************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : include_tasks] ***************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.apache/tasks/setup-Debian.yml for ubuntu
 
-TASK [Set up Apache VirtualHost] ************************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Update apt cache.] ***********************************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Enable rewrite module] ****************************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Ensure Apache is installed on Debian.] ***************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Enable new site] **********************************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Get installed version of Apache.] ********************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Disable default Apache site] **********************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Create apache_version variable.] *********************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Set the root password] ****************************************************************************************************************************************************************
-[WARNING]: Option column_case_sensitive is not provided. The default is now false, so the column's name will be uppercased. The default will be changed to true in community.mysql 4.0.0.
-ok: [debian]
+TASK [geerlingguy.apache : Include Apache 2.2 variables.] ***********************************************************************************************************************************
+skipping: [ubuntu]
 
-TASK [Remove all anonymous user accounts] ***************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Include Apache 2.4 variables.] ***********************************************************************************************************************************
+ok: [ubuntu]
 
-TASK [Remove the MySQL test database] *******************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Configure Apache.] ***********************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.apache/tasks/configure-Debian.yml for ubuntu
 
-TASK [Create database for WordPress] ********************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Configure Apache.] ***********************************************************************************************************************************************
+ok: [ubuntu] => (item={'regexp': '^Listen ', 'line': 'Listen 80'})
 
-TASK [Create MySQL user for WordPress] ******************************************************************************************************************************************************
-ok: [debian]
+TASK [geerlingguy.apache : Enable Apache mods.] *********************************************************************************************************************************************
+ok: [ubuntu] => (item=rewrite)
+ok: [ubuntu] => (item=ssl)
 
-TASK [UFW - Allow HTTP on port 80] **********************************************************************************************************************************************************
-changed: [debian]
+TASK [geerlingguy.apache : Disable Apache mods.] ********************************************************************************************************************************************
+skipping: [ubuntu]
 
-TASK [Download and unpack WordPress] ********************************************************************************************************************************************************
-changed: [debian]
+TASK [geerlingguy.apache : Enable Apache config.] *******************************************************************************************************************************************
+skipping: [ubuntu]
 
-TASK [Set ownership and permissions for WordPress files and directories] ********************************************************************************************************************
-changed: [debian]
+TASK [geerlingguy.apache : Disable Apache config.] ******************************************************************************************************************************************
+skipping: [ubuntu]
 
-TASK [Set up wp-config] *********************************************************************************************************************************************************************
-changed: [debian]
+TASK [geerlingguy.apache : Check whether certificates defined in vhosts exist.] *************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Add apache vhosts configuration.] ********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Add vhost symlink in sites-enabled.] *****************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Remove default vhost in sites-enabled.] **************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Ensure Apache has selected state and enabled on boot.] ***********************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/variables.yml for ubuntu
+
+TASK [geerlingguy.mysql : Include OS-specific variables.] ***********************************************************************************************************************************
+ok: [ubuntu] => (item=/home/shevelev/.ansible/roles/geerlingguy.mysql/vars/Debian.yml)
+
+TASK [geerlingguy.mysql : Define mysql_packages.] *******************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_daemon.] *********************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Include distribution and database engine-specific variable overrides.] ********************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_slow_query_log_file.] ********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_log_error.] ******************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_syslog_tag.] *****************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_pid_file.] *******************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_config_file.] ****************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_config_include_dir.] *********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_socket.] *********************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Define mysql_supports_innodb_large_prefix.] ***********************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/setup-Debian.yml for ubuntu
+
+TASK [geerlingguy.mysql : Check if MySQL is already installed.] *****************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Update apt cache if MySQL is not yet installed.] ******************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure MySQL Python libraries are installed.] *********************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure MySQL packages are installed.] *****************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure MySQL is stopped after initial install.] *******************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Delete innodb log files created by apt package after initial install.] ********************************************************************************************
+skipping: [ubuntu] => (item=ib_logfile0)
+skipping: [ubuntu] => (item=ib_logfile1)
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Check if MySQL packages were installed.] **************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/configure.yml for ubuntu
+
+TASK [geerlingguy.mysql : Run mysql --version] **********************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Extract MySQL version] ********************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Copy my.cnf global MySQL configuration.] **************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Verify mysql include directory exists.] ***************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Copy my.cnf override files into include directory.] ***************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Create datadir if it does not exist] ******************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure error log directory exists] ********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure slow query log file exists and has correct permissions] ****************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure error log file exists and has correct permissions] *********************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Ensure MySQL is started and enabled on boot.] *********************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/secure-installation.yml for ubuntu
+
+TASK [geerlingguy.mysql : Ensure default user is present.] **********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Copy user-my.cnf file with password credentials.] *****************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Disallow root login remotely] *************************************************************************************************************************************
+ok: [ubuntu] => (item=DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1'))
+
+TASK [geerlingguy.mysql : Get list of hosts for the root user.] *****************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Update MySQL root authentication via socket for localhost (Linux, MySQL ≥ 8.4)] ***********************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Update MySQL root password for localhost root account (5.7.x ≤ MySQL < 8.4)] **************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Update MySQL root password for localhost root account (< 5.7.x).] *************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Copy .my.cnf file with root password credentials.] ****************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Get list of hosts for the anonymous user.] ************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : Remove anonymous MySQL users.] ************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Remove MySQL test database.] **************************************************************************************************************************************
+[WARNING]: Support of mysqlcline/MySQLdb connector is deprecated. We'll stop testing against it in collection version 4.0.0 and remove the related code in 5.0.0. Use PyMySQL connector instead.
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+ok: [ubuntu]
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/databases.yml for ubuntu
+
+TASK [geerlingguy.mysql : Ensure MySQL databases are present.] ******************************************************************************************************************************
+ok: [ubuntu] => (item={'name': 'drupal'})
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/users.yml for ubuntu
+
+TASK [geerlingguy.mysql : Ensure MySQL users are present.] **********************************************************************************************************************************
+changed: [ubuntu] => (item={'name': 'drupal', 'host': '%', 'password': 'drupal', 'priv': 'drupal.*:ALL', 'plugin': 'caching_sha2_password'})
+
+TASK [geerlingguy.mysql : ansible.builtin.include_tasks] ************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.mysql/tasks/replication.yml for ubuntu
+
+TASK [geerlingguy.mysql : Ensure replication user exists on master.] ************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Check slave replication status.] **********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Check master replication status.] *********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Configure replication on the slave.] ******************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.mysql : Start replication.] ***********************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php-versions : Include OS-specific variables.] ****************************************************************************************************************************
+ok: [ubuntu] => (item=/home/shevelev/.ansible/roles/geerlingguy.php-versions/vars/Debian.yml)
+
+TASK [geerlingguy.php-versions : Remove missing JSON extension for PHP 8.0 (included by default)] *******************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : Remove OpCache extension for PHP 8.5 (included by default)] ************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php-versions : Define PHP variables.] *************************************************************************************************************************************
+[DEPRECATION WARNING]: The internal "vars" dictionary is deprecated. This feature will be removed from ansible-core version 2.24.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.php-versions/tasks/main.yml:25:7
+
+23   set_fact: "{{ item.key }}={{ lookup('vars', item.value) }}"
+24   when:
+25     - vars[item.key] is undefined
+         ^ column 7
+
+Use the `vars` and `varnames` lookups instead.
+
+[DEPRECATION WARNING]: The internal "vars" dictionary is deprecated. This feature will be removed from ansible-core version 2.24.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.php-versions/tasks/main.yml:26:7
+
+24   when:
+25     - vars[item.key] is undefined
+26     - vars[item.value] is defined
+         ^ column 7
+
+Use the `vars` and `varnames` lookups instead.
+
+ok: [ubuntu] => (item={'key': 'php_conf_paths', 'value': '__php_conf_paths'})
+ok: [ubuntu] => (item={'key': 'php_extension_conf_paths', 'value': '__php_extension_conf_paths'})
+ok: [ubuntu] => (item={'key': 'php_fpm_daemon', 'value': '__php_fpm_daemon'})
+ok: [ubuntu] => (item={'key': 'php_fpm_conf_path', 'value': '__php_fpm_conf_path'})
+ok: [ubuntu] => (item={'key': 'php_fpm_pool_conf_path', 'value': '__php_fpm_pool_conf_path'})
+ok: [ubuntu] => (item={'key': 'php_mysql_package', 'value': '__php_mysql_package'})
+ok: [ubuntu] => (item={'key': 'php_redis_package', 'value': '__php_redis_package'})
+ok: [ubuntu] => (item={'key': 'php_memcached_package', 'value': '__php_memcached_package'})
+ok: [ubuntu] => (item={'key': 'php_pgsql_package', 'value': '__php_pgsql_package'})
+ok: [ubuntu] => (item={'key': 'php_tideways_module_path', 'value': '__php_tideways_module_path'})
+ok: [ubuntu] => (item={'key': 'php_uploadprogress_module_path', 'value': '__php_uploadprogress_module_path'})
+ok: [ubuntu] => (item={'key': 'php_xdebug_module_path', 'value': '__php_xdebug_module_path'})
+ok: [ubuntu] => (item={'key': 'php_xhprof_module_path', 'value': '__php_xhprof_module_path'})
+ok: [ubuntu] => (item={'key': 'php_packages', 'value': '__php_packages'})
+
+TASK [geerlingguy.php-versions : Define php_install_recommends variable.] *******************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : include_tasks] *********************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.php-versions/tasks/setup-Debian.yml for ubuntu
+
+TASK [geerlingguy.php-versions : Set the correct opcache filename (Ubuntu/Debian).] *********************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : Add dependencies for PHP versions.] ************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : Set data for Ondrej's repo.] *******************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : Add Ondrej's PHP repo.] ************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : Update apt caches after repo is added.] ********************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php-versions : Purge PHP version packages (besides the currently chosen php_version).] ************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-versions : Also purge php-common package if any versions were just purged.] *******************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Include OS-specific variables.] *************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Include distribution and version-specific vars.] ********************************************************************************************************************
+ok: [ubuntu] => (item=/home/shevelev/.ansible/roles/geerlingguy.php/vars/Ubuntu-26.yml)
+
+TASK [geerlingguy.php : Set the default PHP version for Debian-based OSes.] *****************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Define the name of the JSON extension package on Debian for PHP <8.] ************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Add the JSON extension on Debian for PHP <8.] ***********************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_packages.] ***********************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_webserver_daemon.] ***************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Define php_conf_paths.] *********************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_extension_conf_paths.] ***********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_apc_conf_filename.] **************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Define php_opcache_conf_filename (Ubuntu 16.04).] *******************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_opcache_conf_filename.] **********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_fpm_conf_path.] ******************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.php/tasks/setup-Debian.yml for ubuntu
+
+TASK [geerlingguy.php : Update apt cache.] **************************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Ensure PHP packages are installed.] *********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Delete APCu configuration file if this role will provide one.] ******************************************************************************************************
+skipping: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Delete OpCache configuration file if this role will provide one.] ***************************************************************************************************
+skipping: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.php/tasks/configure.yml for ubuntu
+
+TASK [geerlingguy.php : Ensure configuration directories exist.] ****************************************************************************************************************************
+ok: [ubuntu] => (item=/etc/php/8.3/fpm)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2)
+ok: [ubuntu] => (item=/etc/php/8.3/cli)
+ok: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+
+TASK [geerlingguy.php : Place PHP configuration file in place.] *****************************************************************************************************************************
+ok: [ubuntu] => (item=/etc/php/8.3/fpm)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2)
+ok: [ubuntu] => (item=/etc/php/8.3/cli)
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.php/tasks/configure-apcu.yml for ubuntu
+
+TASK [geerlingguy.php : Check for existing APCu config files.] ******************************************************************************************************************************
+ok: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+
+TASK [geerlingguy.php : Remove any non-role-supplied APCu config files.] ********************************************************************************************************************
+skipping: [ubuntu] => (item=[{'changed': False, 'msg': 'All paths examined', 'matched': 1, 'examined': 36, 'skipped_paths': {}, 'invocation': {'module_args': {'contains': 'extension(\\s+)?=(\\s+)?apc[u]?\\.so', 'paths': ['/etc/php/8.3/fpm/conf.d'], 'patterns': ['*'], 'read_whole_file': False, 'file_type': 'file', 'age_stamp': 'mtime', 'recurse': False, 'hidden': False, 'follow': False, 'get_checksum': False, 'checksum_algorithm': 'sha1', 'use_regex': False, 'exact_mode': True, 'excludes': None, 'age': None, 'size': None, 'depth': None, 'mode': None, 'encoding': None, 'limit': None}}, 'failed': False, 'item': '/etc/php/8.3/fpm/conf.d', 'ansible_loop_var': 'item'}, {'path': '/etc/php/8.3/fpm/conf.d/20-apcu.ini', 'mode': '0644', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 66, 'inode': 654, 'dev': 64512, 'nlink': 1, 'atime': 1796032813.2390783, 'mtime': 1796032810.4840379, 'ctime': 1796032810.8680434, 'gr_name': 'root', 'pw_name': 'root', 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': True, 'xgrp': False, 'woth': False, 'roth': True, 'xoth': False, 'isuid': False, 'isgid': False}])
+skipping: [ubuntu] => (item=[{'changed': False, 'msg': 'All paths examined', 'matched': 1, 'examined': 2, 'skipped_paths': {}, 'invocation': {'module_args': {'contains': 'extension(\\s+)?=(\\s+)?apc[u]?\\.so', 'paths': ['/etc/php/8.3/apache2/conf.d'], 'patterns': ['*'], 'read_whole_file': False, 'file_type': 'file', 'age_stamp': 'mtime', 'recurse': False, 'hidden': False, 'follow': False, 'get_checksum': False, 'checksum_algorithm': 'sha1', 'use_regex': False, 'exact_mode': True, 'excludes': None, 'age': None, 'size': None, 'depth': None, 'mode': None, 'encoding': None, 'limit': None}}, 'failed': False, 'item': '/etc/php/8.3/apache2/conf.d', 'ansible_loop_var': 'item'}, {'path': '/etc/php/8.3/apache2/conf.d/20-apcu.ini', 'mode': '0644', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 66, 'inode': 682, 'dev': 64512, 'nlink': 1, 'atime': 1796032813.697085, 'mtime': 1796032811.376051, 'ctime': 1796032811.7640567, 'gr_name': 'root', 'pw_name': 'root', 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': True, 'xgrp': False, 'woth': False, 'roth': True, 'xoth': False, 'isuid': False, 'isgid': False}])
+skipping: [ubuntu] => (item=[{'changed': False, 'msg': 'All paths examined', 'matched': 1, 'examined': 36, 'skipped_paths': {}, 'invocation': {'module_args': {'contains': 'extension(\\s+)?=(\\s+)?apc[u]?\\.so', 'paths': ['/etc/php/8.3/cli/conf.d'], 'patterns': ['*'], 'read_whole_file': False, 'file_type': 'file', 'age_stamp': 'mtime', 'recurse': False, 'hidden': False, 'follow': False, 'get_checksum': False, 'checksum_algorithm': 'sha1', 'use_regex': False, 'exact_mode': True, 'excludes': None, 'age': None, 'size': None, 'depth': None, 'mode': None, 'encoding': None, 'limit': None}}, 'failed': False, 'item': '/etc/php/8.3/cli/conf.d', 'ansible_loop_var': 'item'}, {'path': '/etc/php/8.3/cli/conf.d/20-apcu.ini', 'mode': '0644', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 66, 'inode': 683, 'dev': 64512, 'nlink': 1, 'atime': 1796032814.1330914, 'mtime': 1796032812.2890644, 'ctime': 1796032812.68807, 'gr_name': 'root', 'pw_name': 'root', 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': True, 'xgrp': False, 'woth': False, 'roth': True, 'xoth': False, 'isuid': False, 'isgid': False}])
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Ensure APCu config file is present.] ********************************************************************************************************************************
+ok: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+
+TASK [geerlingguy.php : Remove APCu config file if APC is disabled.] ************************************************************************************************************************
+skipping: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.php/tasks/configure-opcache.yml for ubuntu
+
+TASK [geerlingguy.php : Check for existing OpCache config files.] ***************************************************************************************************************************
+ok: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+
+TASK [geerlingguy.php : Remove any non-role-supplied OpCache config files.] *****************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Ensure OpCache config file is present.] *****************************************************************************************************************************
+ok: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+ok: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+
+TASK [geerlingguy.php : Remove OpCache config file if OpCache is disabled.] *****************************************************************************************************************
+skipping: [ubuntu] => (item=/etc/php/8.3/fpm/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/apache2/conf.d)
+skipping: [ubuntu] => (item=/etc/php/8.3/cli/conf.d)
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : include_tasks] ******************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.php/tasks/configure-fpm.yml for ubuntu
+
+TASK [geerlingguy.php : Define php_fpm_daemon.] *********************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_fpm_pool_conf_path.] *************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Define php_fpm_pool_user.] ******************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Define php_fpm_pool_group.] *****************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Stat php_fpm_pool_conf_path] ****************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php : Ensure the default pool directory exists.] **************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php : Create fpm pools.] **************************************************************************************************************************************************
+ok: [ubuntu] => (item={'pool_name': 'www', 'pool_template': 'www.conf.j2', 'pool_listen': '127.0.0.1:9000', 'pool_listen_allowed_clients': '127.0.0.1', 'pool_pm': 'dynamic', 'pool_pm_max_children': 50, 'pool_pm_start_servers': 5, 'pool_pm_min_spare_servers': 5, 'pool_pm_max_spare_servers': 5, 'pool_pm_max_requests': 0, 'pool_pm_status_path': ''})
+
+TASK [geerlingguy.php : Ensure php-fpm is started and enabled at boot (if configured).] *****************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.php-mysql : Include OS-specific variables.] *******************************************************************************************************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.php-mysql/tasks/main.yml:4:17
+
+2 # Variable setup.
+3 - name: Include OS-specific variables.
+4   include_vars: "{{ ansible_os_family }}.yml"
+                  ^ column 17
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+ok: [ubuntu]
+
+TASK [geerlingguy.php-mysql : Define php_mysql_package.] ************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.php-mysql : Install PHP MySQL dependencies (RedHat).] *********************************************************************************************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.php-mysql/tasks/main.yml:20:9
+
+18     - restart webserver
+19     - restart php-fpm
+20   when: ansible_os_family == 'RedHat'
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+skipping: [ubuntu]
+
+TASK [geerlingguy.php-mysql : Install PHP MySQL dependencies (Debian).] *********************************************************************************************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.php-mysql/tasks/main.yml:29:9
+
+27     - restart webserver
+28     - restart php-fpm
+29   when: ansible_os_family == 'Debian'
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Include OS-specific variables.] **********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Include variables for Amazon Linux.] *****************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Define apache_packages.] *****************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : include_tasks] ***************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.apache/tasks/setup-Debian.yml for ubuntu
+
+TASK [geerlingguy.apache : Update apt cache.] ***********************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Ensure Apache is installed on Debian.] ***************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Get installed version of Apache.] ********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Create apache_version variable.] *********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Include Apache 2.2 variables.] ***********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Include Apache 2.4 variables.] ***********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Configure Apache.] ***********************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.apache/tasks/configure-Debian.yml for ubuntu
+
+TASK [geerlingguy.apache : Configure Apache.] ***********************************************************************************************************************************************
+ok: [ubuntu] => (item={'regexp': '^Listen ', 'line': 'Listen 80'})
+
+TASK [geerlingguy.apache : Enable Apache mods.] *********************************************************************************************************************************************
+ok: [ubuntu] => (item=rewrite)
+ok: [ubuntu] => (item=ssl)
+
+TASK [geerlingguy.apache : Disable Apache mods.] ********************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Enable Apache config.] *******************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Disable Apache config.] ******************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Check whether certificates defined in vhosts exist.] *************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.apache : Add apache vhosts configuration.] ********************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Add vhost symlink in sites-enabled.] *****************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Remove default vhost in sites-enabled.] **************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache : Ensure Apache has selected state and enabled on boot.] ***********************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.apache-php-fpm : Enable mod_proxy_fcgi.] **********************************************************************************************************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.apache-php-fpm/tasks/main.yml:12:9
+
+10     - proxy_fcgi.load
+11   notify: restart apache
+12   when: ansible_os_family == 'Debian'
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+ok: [ubuntu] => (item=proxy.load)
+ok: [ubuntu] => (item=proxy_fcgi.load)
+
+TASK [geerlingguy.composer : Check if requested version parameters are valid] ***************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Set php_executable variable to a default if not defined.] ******************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Check if Composer is installed.] *******************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.composer : Get Composer installer signature.] *****************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Download Composer installer.] **********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Run Composer installer.] ***************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Move Composer into globally-accessible location.] **************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Update Composer to latest version (if configured).] ************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : Ensure composer directory exists.] *****************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.composer : Add GitHub OAuth token for Composer (if configured).] **********************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : include_tasks] *************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.composer : include_tasks] *************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drush : include_tasks] ****************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.drush/tasks/install-drush-launcher.yml for ubuntu
+
+TASK [geerlingguy.drush : Check current state.] *********************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drush : Perform cleanup of old symlink.] **********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drush : Ensure Drush path directory exists.] ******************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drush : Install Drush.] ***************************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drush : Ensure Drush is executable.] **************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drush : include_tasks] ****************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drush : include_tasks] ****************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Add backwards-compatibility shims.] ******************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml for ubuntu
+
+TASK [geerlingguy.drupal : build_makefile shim] *********************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : build_composer shim] *********************************************************************************************************************************************
+[DEPRECATION WARNING]: Conditional result (False) was derived from value of type 'str' at '/home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:11:9'. Conditionals must have a boolean result. This feature will be removed from ansible-core version 2.23.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:11:9
+
+ 9   set_fact:
+10     drupal_build_composer: "{{ build_composer }}"
+11   when: build_composer|default('')
+           ^ column 9
+
+Broken conditionals are currently allowed because the `ALLOW_BROKEN_CONDITIONALS` configuration option is enabled.
+
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : build_composer_project shim] *************************************************************************************************************************************
+[DEPRECATION WARNING]: Conditional result (False) was derived from value of type 'str' at '/home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:16:9'. Conditionals must have a boolean result. This feature will be removed from ansible-core version 2.23.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:16:9
+
+14   set_fact:
+15     drupal_build_composer_project: "{{ build_composer_project }}"
+16   when: build_composer_project|default('')
+           ^ column 9
+
+Broken conditionals are currently allowed because the `ALLOW_BROKEN_CONDITIONALS` configuration option is enabled.
+
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : install_site shim] ***********************************************************************************************************************************************
+[DEPRECATION WARNING]: Conditional result (False) was derived from value of type 'str' at '/home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:21:9'. Conditionals must have a boolean result. This feature will be removed from ansible-core version 2.23.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:21:9
+
+19   set_fact:
+20     drupal_install_site: "{{ install_site }}"
+21   when: install_site|default('')
+           ^ column 9
+
+Broken conditionals are currently allowed because the `ALLOW_BROKEN_CONDITIONALS` configuration option is enabled.
+
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : drupalvm_database shim] ******************************************************************************************************************************************
+[DEPRECATION WARNING]: Conditional result (False) was derived from value of type 'str' at '/home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:26:9'. Conditionals must have a boolean result. This feature will be removed from ansible-core version 2.23.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/backwards-compatibility.yml:26:9
+
+24   set_fact:
+25     drupal_db_backend: "{{ drupalvm_database }}"
+26   when: drupalvm_database|default('')
+           ^ column 9
+
+Broken conditionals are currently allowed because the `ALLOW_BROKEN_CONDITIONALS` configuration option is enabled.
+
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Check if Drupal is already set up.] ******************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : Define drush_path if it's not already defined.] ******************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : Define drupal_site_exists.] **************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : include_tasks] ***************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Define drupal_deploy_updated] ************************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : include_tasks] ***************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : include_tasks] ***************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : include_tasks] ***************************************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : include_tasks] ***************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/build-composer-project.yml for ubuntu
+
+TASK [geerlingguy.drupal : Delete old /tmp/composer-project] ********************************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Generate Drupal project with composer package in /tmp/composer-project (this may take a while).] *****************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Ensure drupal_composer_install_dir directory has proper permissions.] ********************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Move Drupal project files to drupal_composer_install_dir (this may take a while).] *******************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Install dependencies with composer require (this may take a while).] *********************************************************************************************
+ok: [ubuntu] => (item=drush/drush:^13)
+
+TASK [geerlingguy.drupal : Check if a project specific Drush binary exists.] ****************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : Use project specific Drush if available.] ************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : include_tasks] ***************************************************************************************************************************************************
+included: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/install-site.yml for ubuntu
+
+TASK [geerlingguy.drupal : Check if site is already installed.] *****************************************************************************************************************************
+ok: [ubuntu]
+
+TASK [geerlingguy.drupal : Configure database correctly if using PostgreSQL.] ***************************************************************************************************************
+skipping: [ubuntu]
+
+TASK [geerlingguy.drupal : Install Drupal with drush.] **************************************************************************************************************************************
+changed: [ubuntu]
+
+TASK [geerlingguy.drupal : Install configured modules with drush.] **************************************************************************************************************************
+[DEPRECATION WARNING]: Conditional result (False) was derived from value of type 'list' at '/home/shevelev/.ansible/roles/geerlingguy.drupal/defaults/main.yml:56:24'. Conditionals must have a boolean result. This feature will be removed from ansible-core version 2.23.
+Origin: /home/shevelev/.ansible/roles/geerlingguy.drupal/tasks/install-site.yml:42:9
+
+40   args:
+41     chdir: "{{ drupal_core_path }}"
+42   when: ('Drupal bootstrap' not in drupal_site_installed.stdout) and drupal_enable_modules
+           ^ column 9
+
+Broken conditionals are currently allowed because the `ALLOW_BROKEN_CONDITIONALS` configuration option is enabled.
+
+skipping: [ubuntu]
+
+RUNNING HANDLER [geerlingguy.drupal : clear opcache] ****************************************************************************************************************************************
+changed: [ubuntu]
 
 PLAY RECAP **********************************************************************************************************************************************************************************
-debian                     : ok=18   changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+ubuntu                     : ok=119  changed=3    unreachable=0    failed=0    skipped=88   rescued=0    ignored=0
